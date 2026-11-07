@@ -388,3 +388,16 @@ oldcert = $insta::certout # insta.cert.pem
 # Certificate revocation
 cmd = rr
 oldcert = $insta::certout # insta.cert.pem
+
+# Configuration snippets.
+# Every file ending in .cnf or .conf in /etc/ssl/openssl.cnf.d is read here,
+# after the rest of this file, so packages that ship an OpenSSL provider and
+# administrators can add configuration without editing this file.
+# A snippet starts with its own section header, for example [provider_sect].
+# Activating any provider turns off the implicit activation of the default
+# provider, so a snippet that activates one should also set "activate = 1"
+# in [default_sect].
+# OpenSSL reads the directory in no particular order, so two snippets should
+# not set the same name in the same section.
+# A snippet that cannot be parsed makes OpenSSL ignore this whole file.
+.include /etc/ssl/openssl.cnf.d
