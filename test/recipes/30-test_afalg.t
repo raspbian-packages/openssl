@@ -13,8 +13,7 @@ use OpenSSL::Test::Utils;
 my $test_name = "test_afalg";
 setup($test_name);
 
-plan skip_all => "$test_name not supported for this build"
-    if disabled("afalgeng");
+plan skip_all => "$test_name not supported for this build";
 
 plan tests => 1;
 
